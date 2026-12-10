@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #080b0d;
+  color: #e8e8e8;
+  font-family: Arial, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111719;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 14px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25));
+  pointer-events: none;
+}
+
+.game-title {
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #d8d8d8;
+  margin-bottom: 9px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.stats span {
+  color: #fff;
+  font-weight: bold;
+}
+
+#message {
+  position: absolute;
+  z-index: 2;
+  top: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85%;
+  padding: 8px 13px;
+  border-radius: 5px;
+  background: rgba(0,0,0,.65);
+  color: #e5e5e5;
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.joystick {
+  width: 112px;
+  height: 112px;
+  border: 2px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  background: rgba(20,25,27,.65);
+  position: relative;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.stick {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(210,210,210,.65);
+  border: 2px solid rgba(255,255,255,.5);
+}
+
+.right-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.control-btn {
+  min-width: 82px;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 8px;
+  background: rgba(20,25,27,.8);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  touch-action: none;
+}
+
+.control-btn:active {
+  background: #59666a;
+}
+
+.sprint {
+  background: rgba(100,75,25,.85);
+}
+
+.overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,.82);
+}
+
+.hidden {
+  display: none;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 330px;
+  padding: 28px 20px;
+  border: 1px solid #525b5e;
+  border-radius: 10px;
+  background: #111719;
+  text-align: center;
+}
+
+.overlay-card h1 {
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.overlay-card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#restartBtn {
+  margin-top: 15px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: #d0d0d0;
+  color: #111;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+@media (max-height: 500px) {
+  .joystick { width: 86px; height: 86px; }
+  .stick { width: 36px; height: 36px; }
+  .controls { bottom: 10px; }
+  #message { top: 72px; }
+}

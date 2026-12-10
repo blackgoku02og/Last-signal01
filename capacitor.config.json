@@ -1,0 +1,6 @@
+{
+  "appId": "com.projectlastsignal.prototype",
+  "appName": "PROJECT: LAST SIGNAL",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080b0d">
+  <title>PROJECT: LAST SIGNAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <header class="hud">
+      <div class="game-title">PROJECT: LAST SIGNAL</div>
+      <div class="stats">
+        <div>HEALTH <span id="health">100</span>%</div>
+        <div>STAMINA <span id="stamina">100</span>%</div>
+        <div>PHOTOS <span id="photos">0</span>/3</div>
+      </div>
+    </header>
+
+    <canvas id="gameCanvas" aria-label="Game area"></canvas>
+    <div id="message">Find the three missing photographs.</div>
+
+    <section class="controls">
+      <div id="joystick" class="joystick" aria-label="Movement joystick">
+        <div id="stick" class="stick"></div>
+      </div>
+      <div class="right-controls">
+        <button id="flashlightBtn" class="control-btn" type="button">LIGHT: ON</button>
+        <button id="sprintBtn" class="control-btn sprint" type="button">SPRINT</button>
+      </div>
+    </section>
+
+    <section id="gameOver" class="overlay hidden">
+      <div class="overlay-card">
+        <h1 id="resultTitle">GAME OVER</h1>
+        <p id="resultText">Your investigation has ended.</p>
+        <button id="restartBtn" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
